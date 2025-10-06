@@ -15,10 +15,19 @@ function createGrid(size) {
     square.style.height = `${squareSize}px`;
 
     // Hover effect (darkens progressively)
-    let opacity = 0;
     square.addEventListener('mouseover', () => {
-      opacity += 0.1;
-      square.style.backgroundColor = `rgba(0, 0, 0, ${opacity})`;
+    let currentOpacity = parseFloat(square.style.opacity) || 0;
+    if (currentOpacity < 1) {
+        currentOpacity += 0.1;
+        square.style.opacity = currentOpacity;
+    }
+
+    if (!square.style.backgroundColor) {
+        const r = Math.floor(Math.random() * 256);
+        const g = Math.floor(Math.random() * 256);
+        const b = Math.floor(Math.random() * 256);
+        square.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+    }
     });
 
     container.appendChild(square);
